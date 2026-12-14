@@ -1,153 +1,50 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simulador de Eletricidade Básica</title>
-    <style>
-        :root {
-            --bg: #f0f2f5;
-            --primary: #2563eb;
-            --danger: #dc2626;
-            --accent: #facc15;
-        }
-
-        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); display: flex; flex-direction: column; align-items: center; padding: 20px; }
-        
-        .card {
-            background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
-            max-width: 600px; width: 100%;
-        }
-
-        .circuit-area {
-            height: 200px; border: 3px dashed #cbd5e1; margin-bottom: 20px;
-            border-radius: 10px; position: relative; overflow: hidden;
-            display: flex; justify-content: center; align-items: center;
-        }
-
-        .wire {
-            position: absolute; width: 80%; height: 100px;
-            border: 8px solid #475569; border-radius: 10px;
-        }
-
-        .electron {
-            width: 12px; height: 12px; background: var(--primary);
-            border-radius: 50%; position: absolute; top: -10px;
-            box-shadow: 0 0 10px var(--primary);
-        }
-
-        .bulb {
-            font-size: 50px; z-index: 10; filter: grayscale(1);
-            transition: all 0.3s;
-        }
-
-        .controls { display: grid; gap: 15px; }
-        
-        .control-group { display: flex; flex-direction: column; }
-        
-        label { font-weight: bold; margin-bottom: 5px; color: #1e293b; }
-
-        .stats {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
-            margin-top: 20px; padding-top: 20px; border-top: 2px solid #eee;
-        }
-
-        .stat-box { background: #f8fafc; padding: 10px; border-radius: 8px; text-align: center; }
-        .stat-value { font-size: 1.2rem; font-weight: bold; color: var(--primary); }
-    </style>
-</head>
-<body>
-
-    <div class="card">
-        <h2>Simulador: Lei de Ohm e Potência</h2>
-        
-        <div class="circuit-area" id="circuit">
-            <div class="wire"></div>
-            <div id="bulb" class="bulb">💡</div>
-            </div>
-
-        <div class="controls">
-            <div class="control-group">
-                <label>Tensão (Diferença de Potencial): <span id="v-val">12</span>V</label>
-                <input type="range" id="volts" min="0" max="50" value="12">
-            </div>
-
-            <div class="control-group">
-                <label>Resistência: <span id="r-val">10</span> Ω</label>
-                <input type="range" id="res" min="1" max="100" value="10">
-            </div>
-        </div>
-
-        <div class="stats">
-            <div class="stat-box">
-                <div>Corrente (I)</div>
-                <div class="stat-value" id="current-out">1.20 A</div>
-            </div>
-            <div class="stat-box">
-                <div>Potência (P)</div>
-                <div class="stat-value" id="power-out">14.40 W</div>
-            </div>
-        </div>
-        
-        <p style="font-size: 0.8rem; color: #64748b; margin-top: 15px;">
-            * Observe: Quanto maior a Tensão, mais rápido os elétrons se movem. Quanto maior a Resistência, mais devagar eles fluem.
-        </p>
-    </div>
-
-    <script>
-        const voltsInput = document.getElementById('volts');
-        const resInput = document.getElementById('res');
-        const vVal = document.getElementById('v-val');
-        const rVal = document.getElementById('r-val');
-        const currentOut = document.getElementById('current-out');
-        const powerOut = document.getElementById('power-out');
-        const bulb = document.getElementById('bulb');
-        const circuit = document.getElementById('circuit');
-
-        // Criar elétrons visuais
-        for(let i=0; i<10; i++) {
-            let e = document.createElement('div');
-            e.className = 'electron';
-            circuit.appendChild(e);
-        }
-
-        const electrons = document.querySelectorAll('.electron');
-
-        function update() {
-            const V = parseFloat(voltsInput.value);
-            const R = parseFloat(resInput.value);
-            
-            // Lei de Ohm: I = V / R
-            const I = V / R;
-            // Potência: P = V * I
-            const P = V * I;
-
-            vVal.innerText = V;
-            rVal.innerText = R;
-            currentOut.innerText = I.toFixed(2) + " A";
-            powerOut.innerText = P.toFixed(2) + " W";
-
-            // Efeito visual na lâmpada
-            const brightness = Math.min(P / 50, 2); 
-            bulb.style.filter = `grayscale(${V === 0 ? 1 : 0}) brightness(${0.5 + brightness})`;
-            bulb.style.textShadow = V > 0 ? `0 0 ${P/2}px orange` : 'none';
-
-            // Velocidade dos elétrons baseada na corrente
-            const speed = I * 5;
-            electrons.forEach((e, index) => {
-                const time = (Date.now() / 1000 * speed + index) % 10;
-                // Movimento circular simplificado para o simulador
-                const x = 50 + Math.cos(time) * 40;
-                const y = 50 + Math.sin(time) * 20;
-                e.style.left = x + "%";
-                e.style.top = y + "%";
-                e.style.opacity = V > 0 ? 1 : 0;
-            });
-
-            requestAnimationFrame(update);
-        }
-
-        update();
-    </script>
-</body>
-</html>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#081321"><title>Eletricidade | Laboratório de Circuitos V2.0</title><style>
+:root{color-scheme:dark;--bg:#081321;--card:#112238;--line:#304760;--text:#f0f5fc;--muted:#b0c2d8;--accent:#ff8b32;--good:#79e3ad;--bad:#ff9a9a}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% 0,#1a3554,transparent 45%),var(--bg);color:var(--text);font:15px/1.55 system-ui,Segoe UI,sans-serif}main{max-width:1220px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px}h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:8px 0}h2{font-size:21px;margin:0 0 12px}h3{font-size:16px;margin:14px 0 8px}p{margin:7px 0 12px}.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.14em}.hero{padding:25px 0 12px}.muted,.note,small{color:var(--muted)}.note{font-size:13px}.tag{border:1px solid var(--line);border-radius:30px;padding:5px 10px;white-space:nowrap}.layout{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:start}.card{background:linear-gradient(145deg,#142941,#0e1d30);border:1px solid var(--line);padding:20px;border-radius:18px;box-shadow:0 12px 26px #0003;margin-bottom:18px}.fields,.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.metric{background:#091a2d;border:1px solid var(--line);padding:12px;border-radius:12px;min-width:0}.metric b{display:block;color:var(--accent);font-size:clamp(19px,3vw,27px);overflow-wrap:anywhere}label{display:block;font-size:13px;font-weight:650;color:#c7d8eb}input,select,button{font:inherit}input[type=number],select{display:block;width:100%;min-width:0;background:#081728;border:1px solid #38516e;color:var(--text);border-radius:9px;padding:10px;margin:5px 0 10px}input[type=range]{width:100%;accent-color:var(--accent);margin:5px 0 14px}button,nav a{cursor:pointer;border:1px solid var(--line);border-radius:9px;background:#192e46;color:var(--text);padding:10px 14px;font-weight:700;text-decoration:none}button:disabled{opacity:.65;cursor:default}.primary{background:var(--accent);color:#16100c;border:0}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.actions,nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}.mode button[aria-pressed=true]{border-color:var(--accent);background:#392a22;color:#ffb47e}.result{background:#091a2d;border-left:3px solid var(--accent);border-radius:8px;padding:12px;margin:12px 0;overflow-wrap:anywhere}.formula{font-family:ui-monospace,monospace;color:#ffc69f;overflow-wrap:anywhere}.good{color:var(--good)}.bad{color:var(--bad)}svg{display:block;width:100%;height:auto;background:#091a2d;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:9px;white-space:nowrap}th{color:var(--muted)}.scroll{overflow:auto}.bar{height:10px;border-radius:10px;background:#081728;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;background:var(--accent)}.quiz{display:grid;gap:8px}.quiz button{text-align:left}.quiz .correct{border-color:var(--good);background:#173c34}.quiz .wrong{border-color:var(--bad);background:#47262c}dialog{width:min(880px,95vw);max-height:90dvh;overflow:auto;background:#112238;color:var(--text);border:1px solid #47627e;border-radius:16px;padding:20px}dialog::backdrop{background:#030a14d9}dialog header{position:sticky;top:-20px;background:#112238;z-index:1}dialog section{padding:15px 0;border-top:1px solid var(--line);scroll-margin-top:100px}dialog h3,a{color:#ffad70}footer{padding:10px 0 24px}@media(max-width:820px){main{padding:14px}.layout{grid-template-columns:1fr}header{flex-wrap:wrap}}@media(max-width:390px){.fields{grid-template-columns:1fr}.card{padding:13px}}@media print{body,.card,.metric,.result{background:#fff;color:#111;box-shadow:none}main{padding:0;max-width:none}.layout{display:block}.card{break-inside:avoid}button,nav,input[type=range]{display:none!important}.muted,.note,small,.metric b,.formula,label,.good,.bad,th{color:#222}input,select{background:white!important;color:#111!important}svg{print-color-adjust:exact}body.print-guide main{display:none}body.print-guide dialog{display:block!important;position:static;width:100%;max-height:none;overflow:visible;background:#fff;color:#111;border:0}body.print-guide dialog header{position:static;background:#fff}body.print-guide dialog h3{color:#222}body:not(.print-guide) dialog{display:none!important}}
+</style></head><body><main><header><div><div class="eyebrow">SIMULADORES ELÉTRICOS</div><small>Engenharia aplicada · fundamentos da eletricidade</small></div><span class="tag">V2.0 · 14/12/2026</span></header><div class="hero"><div class="eyebrow">LABORATÓRIO VIRTUAL</div><h1>Eletricidade e circuitos resistivos</h1><p class="muted">Monte virtualmente circuitos simples, em série e em paralelo. Investigue a Lei de Ohm, a divisão de tensão e corrente e as leis de Kirchhoff.</p></div><nav><button class="primary" data-help="intro">Manual de utilização</button><a href="#lab">Laboratório</a><a href="#memory">Memória de cálculo</a><a href="#compare">Comparação</a><a href="#quiz">Avaliação</a><button id="print">Imprimir / PDF</button></nav>
+<section id="lab" class="layout"><div class="card"><h2>01 / Circuito interativo</h2><div class="actions mode"><button data-mode="single" aria-pressed="true">Simples</button><button data-mode="series" aria-pressed="false">Série</button><button data-mode="parallel" aria-pressed="false">Paralelo</button></div><svg id="circuit" viewBox="0 0 600 330" role="img" aria-label="Circuito CC resistivo com fonte, interruptor e cargas"></svg><p id="circuitStatus" class="result" aria-live="polite"></p><div class="fields"><label>Sentido das partículas<select id="direction"><option value="electron">Elétrons (− → +)</option><option value="conventional">Corrente convencional (+ → −)</option></select></label><label>Animação<select id="motion"><option value="on">Ativa</option><option value="off">Pausada</option></select></label></div><p class="note">Partículas e brilho das cargas são ilustrativos. A velocidade de deriva não é calculada; os resistores são ideais e têm resistência constante. O interruptor aberto interrompe o único caminho de alimentação.</p><div class="actions"><button class="primary" id="switch" aria-pressed="true">Abrir interruptor</button><button data-help="topology">Entenda a associação</button></div></div>
+<div class="card"><h2>02 / Parâmetros e resultados</h2><div class="fields"><label>Tensão da fonte CC (V)<input id="v" type="number" min="0" max="50" step="any" value="12"></label><label>Resistor R1 (Ω)<input id="r1" type="number" min="1" max="100" step="any" value="10"></label></div><label for="vs">Ajuste de tensão: 0–50 V</label><input id="vs" type="range" min="0" max="50" step="1" value="12"><label for="r1s">Ajuste de R1: 1–100 Ω</label><input id="r1s" type="range" min="1" max="100" step="1" value="10"><div id="r2group" hidden><label>Resistor R2 (Ω)<input id="r2" type="number" min="1" max="100" step="any" value="20"></label><label for="r2s">Ajuste de R2: 1–100 Ω</label><input id="r2s" type="range" min="1" max="100" step="1" value="20"></div><div class="actions"><button data-voltage="5">5 V</button><button data-voltage="12">12 V</button><button data-voltage="24">24 V</button><button id="reset">Restaurar exemplo</button></div><div id="metrics" class="metrics" aria-live="polite"></div><p class="note">Req é a resistência equivalente da associação de cargas, não a resistência vista pela fonte através da chave aberta. Valores calculados não autorizam montagem física; fontes e resistores reais possuem limites de potência, corrente e tensão.</p></div></section>
+<section id="memory" class="card"><h2>03 / Memória de cálculo e leis de Kirchhoff</h2><div class="layout"><div><div id="formulas" class="result"></div><div id="kirchhoff" class="result"></div><button data-help="laws">O que são as leis de Kirchhoff?</button></div><div><div class="scroll"><table><thead><tr><th>Carga</th><th>R (Ω)</th><th>U (V)</th><th>I (A)</th><th>P (W)</th></tr></thead><tbody id="loadRows"></tbody></table></div><h3>Distribuição de potência</h3><svg id="powerGraph" viewBox="0 0 460 170" role="img" aria-label="Comparação da potência dissipada nos resistores"></svg><p class="note">Pfonte = soma das potências nas cargas, no modelo ideal.</p></div></div></section>
+<section id="compare" class="card"><h2>04 / Compare série e paralelo</h2><p class="muted">Comparação hipotética com a chave fechada, mesma tensão e mesmos resistores. R2 conserva o valor informado mesmo quando o circuito simples está selecionado.</p><div class="scroll"><table><thead><tr><th>Configuração</th><th>Req (Ω)</th><th>Corrente total (A)</th><th>Potência total (W)</th></tr></thead><tbody id="compareRows"></tbody></table></div><div class="actions"><button id="compareMode">Alternar série / paralelo</button></div></section>
+<section id="quiz" class="card"><h2>05 / Avaliação de aprendizagem</h2><p id="progress" class="muted"></p><div class="bar"><i id="quizBar"></i></div><h3 id="question"></h3><div id="options" class="quiz"></div><div id="feedback" class="result" aria-live="polite"></div><div class="actions"><button id="next" class="primary">Próxima questão</button><button id="restart">Reiniciar</button></div></section>
+<section class="card"><h2>06 / Segurança e limites</h2><p>Este laboratório representa corrente contínua em regime permanente, fonte e chave ideais, condutores sem resistência e cargas ôhmicas. Não simula curto-circuito, falhas, arco, tolerância, temperatura ou limites da fonte. Na prática, utilize fonte didática com limitação de corrente, resistores adequados, procedimento autorizado e supervisão. Desenergize antes de modificar conexões. Não reproduza os parâmetros sem verificar as especificações reais.</p><button data-help="practice">Roteiro de prática virtual</button></section><footer class="muted">Simuladores Elétricos · Joelson Mendes · V2.0</footer></main>
+<dialog id="guide" aria-labelledby="guideTitle"><header><div><div class="eyebrow">GUIA DO ALUNO</div><h2 id="guideTitle">Manual de utilização</h2></div><button id="closeGuide">Fechar ×</button></header><section id="intro"><h3>Como utilizar</h3><p>Selecione a topologia, ajuste tensão e resistência e observe o diagrama. Use o interruptor para comparar circuito aberto e fechado. Registre as grandezas e verifique os resultados na memória de cálculo.</p><p><a href="#topology">Associação de resistores</a> · <a href="#laws">Kirchhoff</a> · <a href="#practice">Roteiro e gabarito</a></p></section><section id="topology"><h3>Tensão, corrente e associação</h3><p>Tensão (V) é diferença de potencial; corrente (A) é taxa de passagem de carga; resistência (Ω) relaciona tensão e corrente para um resistor ôhmico. I = U/R e P = UI = I²R.</p><p>No circuito metálico externo à fonte CC, a corrente convencional vai do positivo ao negativo; os elétrons derivam em sentido oposto. As partículas da animação não representam a velocidade real nem a quantidade física de elétrons.</p><p><strong>Simples:</strong> uma carga, Req = R1. <strong>Série:</strong> um caminho, corrente igual, Req = R1 + R2. <strong>Paralelo:</strong> ramos nos mesmos dois nós, tensão igual, Req = R1R2/(R1 + R2). Em paralelo, a resistência equivalente é menor que qualquer resistência individual positiva.</p><div class="result"><strong>Exemplo:</strong> 12 V, R1 = 10 Ω e R2 = 20 Ω. Simples: 1,2 A e 14,4 W. Série: Req = 30 Ω, I = 0,4 A, U1 = 4 V, U2 = 8 V, Ptotal = 4,8 W. Paralelo: Req ≈ 6,67 Ω, I1 = 1,2 A, I2 = 0,6 A, Itotal = 1,8 A, Ptotal = 21,6 W.</div></section><section id="laws"><h3>Leis de Kirchhoff</h3><p><strong>Lei dos nós (LKC):</strong> a soma algébrica das correntes em um nó é zero. No paralelo, Itotal = I1 + I2.</p><p><strong>Lei das malhas (LKT):</strong> a soma algébrica das diferenças de potencial em uma malha ideal é zero. Em série, Ufonte = U1 + U2 + Uchave. Em paralelo, cada caminho tem Ufonte = Ur + Uchave. A chave ideal aberta pode apresentar a tensão da fonte mesmo sem corrente.</p><p>A potência entregue pela fonte ideal é a soma das potências dissipadas. Potência não é temperatura. Em um circuito real, perdas nos condutores e na fonte também podem existir.</p></section><section id="practice"><h3>Roteiro virtual e gabarito</h3><ol><li>Em circuito simples, fixe 10 Ω e compare 6 V e 12 V. Registre corrente e potência.</li><li>Em série, use 12 V, R1 = 10 Ω e R2 = 20 Ω. Some as tensões.</li><li>Alterne para paralelo sem mudar os valores. Some as correntes.</li><li>Abra a chave em cada configuração e explique a tensão existente nos contatos.</li><li>Em paralelo, use dois resistores de 20 Ω. Compare a corrente total com um único resistor de 20 Ω.</li></ol><details><summary>Ver gabarito comentado</summary><p>1. 0,6 A e 3,6 W; 1,2 A e 14,4 W. 2. 4 V + 8 V = 12 V. 3. 1,2 A + 0,6 A = 1,8 A. 4. Corrente nula, chave ideal com 12 V. 5. Req = 10 Ω, Itotal = 1,2 A; com uma única carga de 20 Ω, 0,6 A.</p></details><p>Os exemplos são matemáticos; não indicam potência nominal apropriada para resistores reais. Use fonte limitada e resistores dimensionados pelo docente para qualquer prática física.</p></section><button class="primary" id="guidePrint">Imprimir manual / PDF</button></dialog>
+<script>function solve(V,R1,R2,mode,closed){
+ if(![V,R1,R2].every(Number.isFinite)||V<0||V>50||R1<1||R1>100||R2<1||R2>100||!['single','series','parallel'].includes(mode)||typeof closed!=='boolean')throw Error('Use tensão de 0 a 50 V e resistências de 1 a 100 Ω.');
+ const req=mode==='single'?R1:mode==='series'?R1+R2:R1*R2/(R1+R2);
+ const I=closed?V/req:0;
+ const i1=mode==='parallel'?(closed?V/R1:0):I,i2=mode==='single'?0:mode==='parallel'?(closed?V/R2:0):I;
+ const u1=i1*R1,u2=i2*R2,p1=i1*i1*R1,p2=i2*i2*R2;
+ return {req,I,i1,i2,u1,u2,p1,p2,P:V*I,us:closed?0:V,kvl:mode==='series'?u1+u2+(closed?0:V):u1+(closed?0:V),kcl:mode==='parallel'?i1+i2:I};
+}
+const $=id=>document.getElementById(id),val=id=>$(id).value.trim()===''?NaN:Number($(id).value),f=(x,d=2)=>Number(x).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}),metric=(n,x)=>'<div class="metric"><small>'+n+'</small><b>'+x+'</b></div>';
+let mode='single',closed=true,state=null,phase=0,last=0,flows=[];
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduced)$('motion').value='off';
+function render(){const V=val('v'),R1=val('r1'),R2=val('r2');$('r2group').hidden=mode==='single';document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));$('switch').textContent=closed?'Abrir interruptor':'Fechar interruptor';$('switch').setAttribute('aria-pressed',String(closed));try{const s=solve(V,R1,R2,mode,closed);state=s;$('metrics').innerHTML=metric('Resistência equivalente',f(s.req,3)+' Ω')+metric('Corrente total',f(s.I,3)+' A')+metric('Potência total',f(s.P)+' W')+metric('Tensão na chave',f(s.us)+' V');$('circuitStatus').textContent=closed?(V>0?'Circuito fechado · corrente de '+f(s.I,3)+' A.':'Circuito fechado sem tensão aplicada · corrente nula.'):'Circuito aberto · corrente zero · tensão na chave '+f(s.us)+' V.';
+const eq=mode==='single'?'Req = R1 = '+f(R1):mode==='series'?'Req = '+f(R1)+' + '+f(R2)+' = '+f(s.req,3):'Req = ('+f(R1)+' × '+f(R2)+') / ('+f(R1)+' + '+f(R2)+') = '+f(s.req,3);
+$('formulas').innerHTML='<p class="formula">'+eq+' Ω</p><p class="formula">'+(closed?'I = '+f(V)+' / '+f(s.req,3)+' = '+f(s.I,3)+' A':'Chave aberta: I = 0 A')+'</p><p class="formula">P = '+f(V)+' × '+f(s.I,3)+' = '+f(s.P)+' W</p>';
+const law=mode==='series'?'LKT: U1 + U2 + Uchave = '+f(s.u1)+' + '+f(s.u2)+' + '+f(s.us)+' = '+f(s.kvl)+' V.':mode==='parallel'?'LKC: I1 + I2 = '+f(s.i1,3)+' + '+f(s.i2,3)+' = '+f(s.kcl,3)+' A. LKT: U1 + Uchave = U2 + Uchave = '+f(V)+' V.':'LKT: U1 + Uchave = '+f(s.u1)+' + '+f(s.us)+' = '+f(s.kvl)+' V.';
+$('kirchhoff').textContent=law+' Potência: '+f(s.p1)+' + '+f(s.p2)+' = '+f(s.P)+' W (valores arredondados).';
+const row=(name,r,u,i,p)=>'<tr><td>'+name+'</td><td>'+f(r)+'</td><td>'+f(u)+'</td><td>'+f(i,3)+'</td><td>'+f(p)+'</td></tr>';
+$('loadRows').innerHTML=row('R1',R1,s.u1,s.i1,s.p1)+(mode==='single'?'':row('R2',R2,s.u2,s.i2,s.p2));
+$('compareRows').innerHTML=[['single','Simples'],['series','Série'],['parallel','Paralelo']].map(([m,n])=>{const z=solve(V,R1,R2,m,true);return '<tr><td>'+n+'</td><td>'+f(z.req,3)+'</td><td>'+f(z.I,3)+'</td><td>'+f(z.P)+'</td></tr>'}).join('');
+draw(V,R1,R2,s);drawPower(s);drawParticles();
+}catch(e){state=null;flows=[];$('circuitStatus').textContent=e.message;['metrics','formulas','kirchhoff','loadRows','compareRows'].forEach(id=>$(id).textContent='');$('circuit').innerHTML='';$('powerGraph').innerHTML='';}}
+const wire=(d)=>'<path d="'+d+'" stroke="#809bb7" stroke-width="4" fill="none" stroke-linecap="round"/>';
+const label=(x,y,t,col='#d6e5f5',size=13)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+col+'" font-size="'+size+'">'+t+'</text>';
+function resistor(x,y,h,r,i,p,name,side=1){const glow=Math.min(1,Math.log1p(p)/Math.log1p(100));return '<rect x="'+(x-20)+'" y="'+y+'" width="40" height="'+h+'" rx="5" fill="#ff8b32" opacity="'+(.08+glow*.4)+'"/><rect x="'+(x-20)+'" y="'+y+'" width="40" height="'+h+'" rx="5" fill="none" stroke="#ffb47e" stroke-width="2.5"/>'+label(x+side*70,y+15,name+' · '+f(r,1)+' Ω','#ffb47e',12)+label(x+side*70,y+33,f(i,2)+' A','#c5ddf8',11)}
+function draw(V,R1,R2,s){let g='<rect width="600" height="330" rx="12" fill="#0c2035"/>'+wire('M80 145V60H185 M255 60H470 M80 185V265H470')+'<path d="M55 145H105 M66 164H94 M80 164V185" stroke="#e6edf6" stroke-width="5"/>'+label(40,146,'+','#ffad70',19)+label(40,169,'−','#b0c2d8',19)+label(80,207,f(V,1)+' V','#ffad70')+'<circle cx="185" cy="60" r="5" fill="#ff8b32"/><circle cx="255" cy="60" r="5" fill="#ff8b32"/><path d="'+(closed?'M185 60H255':'M185 60L245 28')+'" stroke="'+(closed?'#79e3ad':'#ff9a9a')+'" stroke-width="5" stroke-linecap="round"/>'+label(220,18,closed?'CHAVE FECHADA':'CHAVE ABERTA','#c4d7ed',12);
+flows=[];
+const add=(pts,i)=>{if(i>0)flows.push({pts,i})};
+if(mode==='single'){g+=wire('M470 60V120 M470 205V265')+resistor(470,120,85,R1,s.i1,s.p1,'R1',-1);add([[80,105],[80,60],[185,60],[255,60],[470,60],[470,120]],s.I);add([[470,205],[470,265],[80,265],[80,200]],s.I)}
+else if(mode==='series'){g+=wire('M470 60V91 M470 151V173 M470 233V265')+resistor(470,91,60,R1,s.i1,s.p1,'R1',-1)+resistor(470,173,60,R2,s.i2,s.p2,'R2',-1);add([[80,105],[80,60],[185,60],[255,60],[470,60],[470,91]],s.I);add([[470,151],[470,173]],s.I);add([[470,233],[470,265],[80,265],[80,200]],s.I)}
+else{g+=wire('M325 60V120 M325 205V265 M470 60V120 M470 205V265')+resistor(325,120,85,R1,s.i1,s.p1,'R1',-1)+resistor(470,120,85,R2,s.i2,s.p2,'R2',1)+'<circle cx="325" cy="60" r="6" fill="#ff8b32"/><circle cx="325" cy="265" r="6" fill="#ff8b32"/>'+label(325,48,'Nó A','#7bb9ff',11)+label(325,285,'Nó B','#7bb9ff',11);add([[80,105],[80,60],[185,60],[255,60],[325,60]],s.I);add([[325,60],[325,120]],s.i1);add([[325,60],[470,60],[470,120]],s.i2);add([[325,205],[325,265]],s.i1);add([[470,205],[470,265],[325,265]],s.i2);add([[325,265],[80,265],[80,200]],s.I)}
+g+='<g id="particles"></g>'+label(300,312,$('direction').value==='electron'?'Elétrons: − → + no circuito externo':'Corrente convencional: + → −','#b0c2d8',12);$('circuit').innerHTML=g}
+function drawParticles(){const el=$('particles');if(!el||!state)return;const electron=$('direction').value==='electron';let out='';for(const flow of flows){const segs=flow.pts.slice(0,-1).map((a,i)=>{const b=flow.pts[i+1];return {a,b,len:Math.hypot(b[0]-a[0],b[1]-a[1])}}),length=segs.reduce((t,s)=>t+s.len,0),n=Math.max(1,Math.round(length/34));for(let k=0;k<n;k++){const fraction=phase*(.10+.25*Math.min(1,Math.log1p(flow.i)))*(electron?-1:1);let pos=((k*length/n+fraction)%length+length)%length,seg;for(const s of segs){seg=s;if(pos<=s.len)break;pos-=s.len}const u=pos/seg.len,x=seg.a[0]+(seg.b[0]-seg.a[0])*u,y=seg.a[1]+(seg.b[1]-seg.a[1])*u;out+='<circle cx="'+x+'" cy="'+y+'" r="3.4" fill="'+(electron?'#7bb9ff':'#ff8b32')+'"/>'}}el.innerHTML=out}
+function animate(now){const dt=last?Math.min(.05,(now-last)/1000):0;last=now;if($('motion').value==='on'&&state&&state.I>0&&!document.hidden){phase+=dt*180;drawParticles()}requestAnimationFrame(animate)}
+function drawPower(s){const max=Math.max(s.p1,s.p2,.0001),bars=[['R1',s.p1,'#ff8b32'],...(mode==='single'?[]:[['R2',s.p2,'#7bb9ff']])];$('powerGraph').innerHTML=bars.map(([n,p,c],i)=>label(50,55+i*58,n,'#d6e5f5')+'<rect x="85" y="'+(39+i*58)+'" width="260" height="22" rx="5" fill="#203a55"/><rect x="85" y="'+(39+i*58)+'" width="'+(260*p/max)+'" height="22" rx="5" fill="'+c+'"/>'+label(397,55+i*58,f(p)+' W',c,12)).join('')+label(230,153,'Potência dissipada · escala relativa','#b0c2d8',11)}
+['v','r1','r2'].forEach(id=>{$(id).oninput=()=>{$(id+'s').value=$(id).value;render()};$(id+'s').oninput=()=>{$(id).value=$(id+'s').value;render()}});
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;render()});document.querySelectorAll('[data-voltage]').forEach(b=>b.onclick=()=>{$('v').value=$('vs').value=b.dataset.voltage;render()});$('switch').onclick=()=>{closed=!closed;render()};$('direction').onchange=render;$('motion').onchange=render;$('compareMode').onclick=()=>{mode=mode==='series'?'parallel':'series';render();$('lab').scrollIntoView()};$('reset').onclick=()=>{for(const [id,x] of Object.entries({v:12,vs:12,r1:10,r1s:10,r2:20,r2s:20,direction:'electron',motion:reduced?'off':'on'}))$(id).value=x;mode='single';closed=true;phase=0;render()};$('print').onclick=()=>window.print();
+const qs=[["Qual é a corrente em 12 V e 10 Ω?",["0,83 A","1,2 A","120 A"],1,"I = 12/10 = 1,2 A."],["Dois resistores de 10 Ω e 20 Ω em série têm resistência equivalente de…",["30 Ω","6,67 Ω","10 Ω"],0,"Em série, Req = R1 + R2."],["Os mesmos resistores em paralelo têm resistência equivalente de…",["30 Ω","15 Ω","6,67 Ω"],2,"Req = (10 × 20)/(10 + 20)."],["Em série, qual grandeza é igual nos dois resistores?",["Tensão, sempre","Corrente","Potência, sempre"],1,"Existe um único caminho para a corrente."],["Em paralelo, qual grandeza é igual nos dois ramos ideais?",["Tensão","Corrente, sempre","Resistência"],0,"Os resistores compartilham os mesmos dois nós."],["Com 12 V, R1 = 10 Ω e R2 = 20 Ω em série, a tensão em R2 vale…",["4 V","8 V","12 V"],1,"I = 0,4 A; U2 = 0,4 × 20 = 8 V."],["No paralelo com 12 V, R1 = 10 Ω e R2 = 20 Ω, a corrente total é…",["0,4 A","1,2 A","1,8 A"],2,"I = 1,2 + 0,6 = 1,8 A."],["Ao abrir a chave ideal do circuito, o que ocorre?",["A corrente zera, mas a fonte pode manter tensão","A resistência desaparece","A tensão da fonte sempre zera"],0,"A abertura interrompe o caminho; ainda pode haver tensão nos contatos."],["Qual relação verifica a conservação de potência?",["Ptotal = P1 − P2","Ptotal = P1 + P2","Ptotal = R1 + R2"],1,"No circuito ideal a potência entregue pela fonte é igual à soma das potências nas cargas."],["A velocidade das partículas da animação é…",["A velocidade real de deriva","A velocidade da luz","Uma indicação visual qualitativa"],2,"A animação não mede velocidade de deriva nem propagação do campo."]];let qi=0,score=0,answered=false;
+function quiz(){answered=false;const q=qs[qi];$('progress').textContent='Questão '+(qi+1)+' de '+qs.length+' · Acertos '+score;$('quizBar').style.width=100*qi/qs.length+'%';$('question').textContent=q[0];$('options').replaceChildren();q[1].forEach((o,i)=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>{if(answered)return;answered=true;if(i===q[2])score++;[...$('options').children].forEach((x,j)=>{x.disabled=true;if(j===q[2])x.classList.add('correct');else if(j===i)x.classList.add('wrong')});$('feedback').textContent=(i===q[2]?'Correto. ':'Revise. ')+q[3];$('progress').textContent='Questão '+(qi+1)+' de '+qs.length+' · Acertos '+score;$('quizBar').style.width=100*(qi+1)/qs.length+'%';$('next').disabled=false};$('options').append(b)});$('feedback').textContent='Selecione uma resposta.';$('next').disabled=true;$('next').textContent=qi===qs.length-1?'Ver resultado':'Próxima questão'}
+$('next').onclick=()=>{if(!answered)return;if(qi+1<qs.length){qi++;quiz()}else{$('question').textContent='Avaliação concluída';$('options').replaceChildren();$('feedback').textContent='Resultado: '+score+' de '+qs.length+' ('+f(100*score/qs.length,0)+'%).';$('next').disabled=true}};$('restart').onclick=()=>{qi=0;score=0;quiz()};const guide=$('guide');let prior;document.querySelectorAll('[data-help]').forEach(b=>b.onclick=()=>{prior=b;guide.showModal();$(b.dataset.help).scrollIntoView({block:'start'})});$('closeGuide').onclick=()=>guide.close();guide.addEventListener('close',()=>prior?.focus());$('guidePrint').onclick=()=>{document.body.classList.add('print-guide');window.print()};window.addEventListener('afterprint',()=>document.body.classList.remove('print-guide'));render();quiz();requestAnimationFrame(animate);
+</script></body></html>
